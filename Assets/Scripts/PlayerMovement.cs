@@ -10,10 +10,15 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Гравитация")]
     [SerializeField] private float gravity = -20f;
 
+    [Tooltip("Сила прыжка")]
+    [SerializeField] private float jumpForce = 5f;
+
     private CharacterController playerController;
     private Vector2 moveInput;
 
     private float verticalVelocity;
+
+    private bool inJump = false;
 
     private void Start()
     {
@@ -25,6 +30,12 @@ public class PlayerMovement : MonoBehaviour
         moveInput = context.ReadValue<Vector2>();
     }
 
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (context.performed && playerController.isGrounded)
+            inJump = true;
+    }
+
     private void Update()
     {
         Vector3 move = moveInput.x * transform.right + moveInput.y * transform.forward;
@@ -32,6 +43,13 @@ public class PlayerMovement : MonoBehaviour
 
         if (playerController.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
+
+        if (inJump)
+        {
+            verticalVelocity = jumpForce;
+            inJump = false;
+        }
+
         verticalVelocity += gravity * Time.deltaTime;
         move.y = verticalVelocity;
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Camera : MonoBehaviour
+public class PlayerLook : MonoBehaviour
 {
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private float mouseSensitivity = 50f;
