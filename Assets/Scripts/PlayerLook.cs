@@ -5,9 +5,12 @@ public class PlayerLook : MonoBehaviour
 {
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private float mouseSensitivity = 50f;
+    [SerializeField] private float gamepadSensitivity = 200f;
 
     private Vector2 rotateInput;
     private float xRotation = 0f;
+
+    private float inputSensitivity;
 
     private void Start()
     {
@@ -18,6 +21,11 @@ public class PlayerLook : MonoBehaviour
     public void OnCameraRotate(InputAction.CallbackContext context)
     {
         rotateInput = context.ReadValue<Vector2>();
+        if (context.control.device.displayName == "Mouse")
+            inputSensitivity = mouseSensitivity;
+        else
+            inputSensitivity = gamepadSensitivity;
+        Debug.Log(inputSensitivity);
     }
 
     public void OnPause(InputAction.CallbackContext context)
@@ -28,8 +36,8 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
-        float mouseX = rotateInput.x * mouseSensitivity * Time.deltaTime;
-        float mouseY = rotateInput.y * mouseSensitivity * Time.deltaTime;
+        float mouseX = rotateInput.x * inputSensitivity * Time.deltaTime;
+        float mouseY = rotateInput.y * inputSensitivity * Time.deltaTime;
 
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -80f, 80f);
