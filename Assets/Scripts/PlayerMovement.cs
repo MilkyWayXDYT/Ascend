@@ -23,8 +23,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        Vector3 move = new Vector3(moveInput.x, 0, moveInput.y).normalized;
+        Vector3 move = moveInput.x * transform.right + moveInput.y * transform.forward;
 
-        playerController.Move(move * moveSpeed * Time.deltaTime);
+        playerController.Move(move.normalized * moveSpeed * Time.deltaTime);
     }
 }
