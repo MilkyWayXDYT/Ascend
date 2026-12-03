@@ -7,8 +7,13 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Скорость передвижения")]
     [SerializeField] private float moveSpeed = 2f;
 
+    [Tooltip("Гравитация")]
+    [SerializeField] private float gravity = -20f;
+
     private CharacterController playerController;
     private Vector2 moveInput;
+
+    private float verticalVelocity;
 
     private void Start()
     {
@@ -18,13 +23,18 @@ public class PlayerMovement : MonoBehaviour
     public void OnMovement(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
-        Debug.Log(context.ReadValue<Vector2>());
     }
 
     private void Update()
     {
         Vector3 move = moveInput.x * transform.right + moveInput.y * transform.forward;
+        move = Vector3.ClampMagnitude(move, 1f) * moveSpeed;
 
-        playerController.Move(move.normalized * moveSpeed * Time.deltaTime);
+        if (playerController.isGrounded && verticalVelocity < 0f)
+            verticalVelocity = -2f;
+        verticalVelocity += gravity * Time.deltaTime;
+        move.y = verticalVelocity;
+
+        playerController.Move(move * Time.deltaTime);
     }
 }

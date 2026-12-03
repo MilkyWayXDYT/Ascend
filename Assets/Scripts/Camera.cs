@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class Camera : MonoBehaviour
 {
     [SerializeField] private Transform cameraTransform;
-    [SerializeField] private float mouseSensivity = 200f;
+    [SerializeField] private float mouseSensitivity = 50f;
 
     private Vector2 rotateInput;
     private float xRotation = 0f;
@@ -28,11 +28,11 @@ public class Camera : MonoBehaviour
 
     private void Update()
     {
-        float mouseX = rotateInput.x * mouseSensivity * Time.deltaTime;
-        float mouseY = rotateInput.y * mouseSensivity * Time.deltaTime;
+        float mouseX = rotateInput.x * mouseSensitivity * Time.deltaTime;
+        float mouseY = rotateInput.y * mouseSensitivity * Time.deltaTime;
 
         xRotation -= mouseY;
-        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+        xRotation = Mathf.Clamp(xRotation, -80f, 80f);
 
         cameraTransform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 

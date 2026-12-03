@@ -588,7 +588,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62b6ffe704f259e4e9195445070ac27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 2
+  moveSpeed: 5
+  gravity: -20
 --- !u!114 &1262995625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -684,7 +685,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Camera
   cameraTransform: {fileID: 330585546}
-  mouseSensivity: 100
+  mouseSensitivity: 50
 --- !u!1 &1619307344
 GameObject:
   m_ObjectHideFlags: 0
