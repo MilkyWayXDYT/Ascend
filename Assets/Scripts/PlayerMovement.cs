@@ -13,12 +13,16 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Сила прыжка")]
     [SerializeField] private float jumpForce = 5f;
 
+    [Tooltip("Скорость бега")]
+    [SerializeField] private float runSpeed = 10f;
+
     private CharacterController playerController;
     private Vector2 moveInput;
 
     private float verticalVelocity;
 
     private bool inJump = false;
+    private bool isRunning = false;
 
     private void Start()
     {
@@ -36,10 +40,21 @@ public class PlayerMovement : MonoBehaviour
             inJump = true;
     }
 
+    public void OnRun(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            isRunning = true;
+        else if (context.canceled)
+            isRunning = false;
+    }
+
     private void Update()
     {
         Vector3 move = moveInput.x * transform.right + moveInput.y * transform.forward;
-        move = Vector3.ClampMagnitude(move, 1f) * moveSpeed;
+
+        float currentSpeed = isRunning ? runSpeed : moveSpeed;
+        Debug.Log(currentSpeed);
+        move = Vector3.ClampMagnitude(move, 1f) * currentSpeed;
 
         if (playerController.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;

@@ -591,6 +591,7 @@ MonoBehaviour:
   moveSpeed: 5
   gravity: -20
   jumpForce: 7
+  runSpeed: 10
 --- !u!114 &1262995625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -633,7 +634,19 @@ MonoBehaviour:
     m_ActionId: 3f2080d1-de44-446c-921a-304703d6fc2a
     m_ActionName: 'Player/Move[/DualShock4GamepadHID/leftStick,/DualShock4GamepadHID1/leftStick]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1262995624}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: OnRun
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 3cfae9ba-c32a-4d07-9d92-0b1da4a53864
     m_ActionName: Player/Sprint
   - m_PersistentCalls:
@@ -703,6 +716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Camera
   cameraTransform: {fileID: 330585546}
   mouseSensitivity: 50
+  gamepadSensitivity: 200
 --- !u!1 &1619307344
 GameObject:
   m_ObjectHideFlags: 0

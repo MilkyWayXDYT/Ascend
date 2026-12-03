@@ -25,7 +25,6 @@ public class PlayerLook : MonoBehaviour
             inputSensitivity = mouseSensitivity;
         else
             inputSensitivity = gamepadSensitivity;
-        Debug.Log(inputSensitivity);
     }
 
     public void OnPause(InputAction.CallbackContext context)
